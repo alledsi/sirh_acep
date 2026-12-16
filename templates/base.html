@@ -13,11 +13,13 @@
 </head>
 <body>
 
+{% include '_festive.html' %}
+
 <div class="sidebar">
   <div class="brand">
     <i class="bi bi-hand-index-thumb-fill finger-icon"></i>
     <div>
-      <span class="name">POINTAGE</span>
+      <span class="name">POINTAGE{% if is_festive_period %}<span class="festive-tree" title="Bonnes fêtes !">🎄</span>{% endif %}</span>
       <small>ACEP Sunu Moomel</small>
     </div>
   </div>
@@ -119,6 +121,27 @@
 </div>
 
 <div class="main">
+
+  {% if is_festive_period %}
+    <div class="festive-banner" id="festive-banner" style="display:none;">
+      <span class="sparkle">✨</span>
+      Bonnes fêtes de fin d'année
+      <span class="sparkle">✨</span>
+      <button type="button" class="close" onclick="this.parentElement.style.display='none'; try { sessionStorage.setItem('festive_banner_dismissed', '1'); } catch(e) {}" aria-label="Fermer">✕</button>
+    </div>
+    <script>
+      (function() {
+        try {
+          if (sessionStorage.getItem('festive_banner_dismissed') !== '1') {
+            document.getElementById('festive-banner').style.display = 'block';
+          }
+        } catch(e) {
+          document.getElementById('festive-banner').style.display = 'block';
+        }
+      })();
+    </script>
+  {% endif %}
+
   <div class="topbar">
     <div>
       <strong style="color: var(--acep-green-dark);">{% block page_title %}Tableau de bord{% endblock %}</strong>

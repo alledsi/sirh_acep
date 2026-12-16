@@ -68,6 +68,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'apps.core.context_processors.user_roles',
                 'apps.core.context_processors.broadcast_message',
+                'apps.core.context_processors.festive_mode',
                 'apps.employees.context_processors.todays_birthdays',
             ],
         },

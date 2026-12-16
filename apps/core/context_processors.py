@@ -1,4 +1,22 @@
-"""Context processors : expose les rôles et le message diffusé dans tous les templates."""
+"""Context processors : expose les rôles, le message diffusé et le mode festif."""
+from datetime import date
+
+from django.utils import timezone
+
+
+def festive_mode(request):
+    """Mode fêtes de fin d'année — actif du 15 décembre au 5 janvier inclus.
+
+    Expose `is_festive_period = True/False` à tous les templates.
+    Pendant la période, le fond affiche des flocons, la sidebar ajoute un
+    petit sapin et une bannière de vœux apparaît en haut.
+    """
+    today = timezone.localdate()
+    is_festive = (
+        (today.month == 12 and today.day >= 15)
+        or (today.month == 1 and today.day <= 5)
+    )
+    return {'is_festive_period': is_festive}
 
 
 def broadcast_message(request):
