@@ -9,6 +9,68 @@ Aucun rendu si hors période.
 {% endcomment %}
 {% if is_festive_period %}
 <style>
+  /* ============ Guirlande lumineuse ============ */
+  .festive-garland {
+    position: relative;
+    height: 26px;
+    margin: 0 0 10px 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background:
+      linear-gradient(to bottom,
+        transparent 0, transparent 1px,
+        rgba(80,80,80,0.35) 1px, rgba(80,80,80,0.35) 2px,
+        transparent 2px);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: top left;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .festive-garland::before {
+    /* Fil incurvé en arc entre les ampoules */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 10px;
+    border-top: 1.5px solid rgba(80,80,80,0.5);
+    border-radius: 50% / 100% 100% 0 0 / 20px;
+    pointer-events: none;
+  }
+  .festive-garland .bulb {
+    position: relative;
+    width: 12px; height: 16px;
+    margin-top: 8px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow:
+      inset -2px -2px 3px rgba(0,0,0,0.25),
+      0 0 10px currentColor,
+      0 0 18px currentColor;
+    animation: bulb-twinkle 1.6s ease-in-out infinite;
+    opacity: 0.4;
+  }
+  .festive-garland .bulb::before {
+    /* petit socle sombre */
+    content: "";
+    position: absolute;
+    top: -3px; left: 50%;
+    transform: translateX(-50%);
+    width: 5px; height: 3px;
+    background: #444; border-radius: 1px;
+  }
+  .festive-garland .bulb.c-red    { background: #e74c3c; color: #e74c3c; }
+  .festive-garland .bulb.c-green  { background: #2ecc71; color: #2ecc71; }
+  .festive-garland .bulb.c-yellow { background: #f1c40f; color: #f1c40f; }
+  .festive-garland .bulb.c-blue   { background: #3498db; color: #3498db; }
+  .festive-garland .bulb.c-orange { background: #e67e22; color: #e67e22; }
+  .festive-garland .bulb.c-pink   { background: #e91e63; color: #e91e63; }
+  @keyframes bulb-twinkle {
+    0%, 100% { opacity: 0.35; filter: brightness(0.7); }
+    50%      { opacity: 1;    filter: brightness(1.4); }
+  }
+
   /* ============ Bannière de vœux ============ */
   .festive-banner {
     background: linear-gradient(90deg, #02564A 0%, #0a7261 50%, #02564A 100%);
