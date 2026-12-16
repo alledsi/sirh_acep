@@ -122,6 +122,8 @@
 
 <div class="main">
 
+  <div class="top-sticky-wrap">
+
   {% if is_festive_period %}
     <div class="festive-garland" aria-hidden="true">
       {# 18 ampoules alternées avec décalage de scintillement #}
@@ -198,6 +200,8 @@
       </div>
     </div>
   </div>
+
+  </div>{# /.top-sticky-wrap #}
 
   {% if messages %}
     {% for message in messages %}
