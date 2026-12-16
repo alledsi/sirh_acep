@@ -103,6 +103,14 @@ class BroadcastToggleView(GlobalAccessRequiredMixin, View):
         return redirect('core:broadcast_list')
 
 
+@require_POST
+def festive_banner_dismiss(request):
+    """Masque la bannière de vœux pour la session courante uniquement.
+    À la prochaine connexion (nouvelle session Django), elle réapparaîtra."""
+    request.session['festive_banner_dismissed'] = True
+    return HttpResponse(status=204)
+
+
 @login_required
 @require_POST
 def broadcast_ack(request):

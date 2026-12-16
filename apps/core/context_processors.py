@@ -7,16 +7,27 @@ from django.utils import timezone
 def festive_mode(request):
     """Mode fêtes de fin d'année — actif du 15 décembre au 5 janvier inclus.
 
-    Expose `is_festive_period = True/False` à tous les templates.
-    Pendant la période, le fond affiche des flocons, la sidebar ajoute un
-    petit sapin et une bannière de vœux apparaît en haut.
+    Expose :
+      - `is_festive_period` (True/False) : active les flocons et le sapin sidebar
+      - `show_festive_banner` : True seulement si la bannière n'a pas été
+        fermée dans la session courante (donc ré-affichée à chaque nouvelle
+        connexion, car la session Django est détruite au logout).
     """
     today = timezone.localdate()
     is_festive = (
         (today.month == 12 and today.day >= 15)
         or (today.month == 1 and today.day <= 5)
     )
-    return {'is_festive_period': is_festive}
+    show_banner = False
+    if is_festive:
+        try:
+            show_banner = not request.session.get('festive_banner_dismissed', False)
+        except Exception:
+            show_banner = True
+    return {
+        'is_festive_period': is_festive,
+        'show_festive_banner': show_banner,
+    }
 
 
 def broadcast_message(request):

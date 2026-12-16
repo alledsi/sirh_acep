@@ -19,4 +19,5 @@ urlpatterns = [
     path('messages/<int:pk>/supprimer/', views.BroadcastDeleteView.as_view(), name='broadcast_delete'),
     path('messages/<int:pk>/basculer/', views.BroadcastToggleView.as_view(), name='broadcast_toggle'),
     path('messages/ack/', views.broadcast_ack, name='broadcast_ack'),
+    path('festive/dismiss/', views.festive_banner_dismiss, name='festive_banner_dismiss'),
 ]

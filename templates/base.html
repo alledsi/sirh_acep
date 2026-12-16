@@ -122,22 +122,27 @@
 
 <div class="main">
 
-  {% if is_festive_period %}
-    <div class="festive-banner" id="festive-banner" style="display:none;">
+  {% if show_festive_banner %}
+    <div class="festive-banner" id="festive-banner">
       <span class="sparkle">✨</span>
       Bonnes fêtes de fin d'année
       <span class="sparkle">✨</span>
-      <button type="button" class="close" onclick="this.parentElement.style.display='none'; try { sessionStorage.setItem('festive_banner_dismissed', '1'); } catch(e) {}" aria-label="Fermer">✕</button>
+      <button type="button" class="close" id="festive-banner-close" aria-label="Fermer">✕</button>
     </div>
     <script>
       (function() {
-        try {
-          if (sessionStorage.getItem('festive_banner_dismissed') !== '1') {
-            document.getElementById('festive-banner').style.display = 'block';
-          }
-        } catch(e) {
-          document.getElementById('festive-banner').style.display = 'block';
-        }
+        const banner = document.getElementById('festive-banner');
+        const btn = document.getElementById('festive-banner-close');
+        if (!banner || !btn) return;
+        btn.addEventListener('click', function() {
+          banner.style.display = 'none';
+          try {
+            const data = new FormData();
+            data.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+            fetch('{% url "core:festive_banner_dismiss" %}',
+                  { method: 'POST', body: data, credentials: 'same-origin' });
+          } catch(e) {}
+        });
       })();
     </script>
   {% endif %}

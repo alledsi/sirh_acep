@@ -12,6 +12,8 @@
 </head>
 <body>
 
+{% include '_festive.html' %}
+
 <div class="login-screen" style="background:
     linear-gradient(135deg, rgba(2, 86, 74, 0.92), rgba(1, 61, 52, 0.88)),
     url('{% static 'img/fond_acep.png' %}');
@@ -24,10 +26,17 @@
       <div class="app-brand">
         <i class="bi bi-hand-index-thumb-fill finger-icon"></i>
         <div>
-          <div class="name">POINTAGE</div>
+          <div class="name">POINTAGE{% if is_festive_period %}<span class="festive-tree" title="Bonnes fêtes !">🎄</span>{% endif %}</div>
           <small style="opacity: 0.7;">ACEP Sunu Moomel</small>
         </div>
       </div>
+      {% if is_festive_period %}
+        <div class="festive-banner" style="margin-bottom: 20px;">
+          <span class="sparkle">✨</span>
+          Bonnes fêtes de fin d'année
+          <span class="sparkle">✨</span>
+        </div>
+      {% endif %}
       <h3>Bienvenue</h3>
       <p class="subtitle">Connectez-vous avec votre matricule ACEP pour accéder à votre espace de pointage.</p>
 
